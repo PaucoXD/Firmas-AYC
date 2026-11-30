@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Firma para celular · Daniel Montoya</title>
+<style>
+  body { margin: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: #eef2fa; color: #101a3d; }
+  .cab { background: #0c1f6e; color: #fff; padding: 16px 18px; border-bottom: 5px solid #6cc04a; }
+  .cab h1 { margin: 0; font-size: 20px; } .cab p { margin: 4px 0 0; font-size: 14px; color: #c8d3f5; }
+  .caja { max-width: 900px; margin: 14px auto; padding: 0 14px; }
+  ol { background: #fff; border-radius: 12px; padding: 14px 14px 14px 34px; font-size: 15px; line-height: 1.5; margin: 0 0 14px; }
+  button { width: 100%; padding: 16px; font-size: 18px; font-weight: 700; color: #fff; background: #3f8a26; border: 0; border-radius: 12px; }
+  #ok { text-align: center; font-weight: 600; color: #3f8a26; min-height: 22px; margin: 8px 0; }
+  #firma { background: #fff; border-radius: 12px; padding: 12px; overflow: hidden; }
+</style></head><body>
+<div class="cab"><h1>Firma para celular</h1><p>Daniel Montoya · A&amp;C Group</p></div>
+<div class="caja">
+  <ol>
+    <li>Toca <b>Copiar mi firma</b>.</li>
+    <li>Abre la app de <b>Outlook</b> › tu foto (arriba a la izquierda) › <b>Configuración</b> (engrane) › <b>Firma</b>.</li>
+    <li>Borra lo que tenga, mantén presionado y elige <b>Pegar</b>. Sal para guardar.</li>
+  </ol>
+  <button id="copiar">Copiar mi firma</button>
+  <div id="ok"></div>
+  <div id="firma">
+<table cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse:collapse;width:100%;max-width:860px;font-family:'Segoe UI',Arial,sans-serif;color:#1d2747">
+<tr><td style="padding:0"><a href="https://www.ayc-group.com" target="_blank" style="text-decoration:none"><img src="https://paucoxd.github.io/Firmas-AYC/daniel.gif" width="860" height="190" alt="Daniel Montoya · Departamento de Ventas · A&amp;C Group · (81) 2124 3997 · ventas@ayc-group.com" style="display:block;border:0;width:100%;max-width:860px;height:auto"></a></td></tr>
+<tr><td style="padding:8px 0 0 0;font-size:12px;color:#1d2747;font-family:'Segoe UI',Arial,sans-serif"><a href="http://ayc-group.com" target="_blank" style="color:#0c1f6e">Visita nuestro sitio</a> &nbsp;&#183;&nbsp; <a href="https://www.youtube.com/watch?v=n7cNghCSshY&amp;feature=youtu.be" target="_blank" style="color:#0c1f6e">Conoce A&amp;C en video</a></td></tr>
+<tr><td style="padding:6px 0 0 0;font-size:10.5px;color:#7a84a3;font-style:italic;font-family:'Segoe UI',Arial,sans-serif">Antes de imprimir este correo, piensa si es necesario. Preservar el medio ambiente es responsabilidad de todos.</td></tr>
+</table>
+</div>
+</div>
+<script>
+document.getElementById('copiar').addEventListener('click', async () => {
+  const el = document.getElementById('firma'), ok = document.getElementById('ok');
+  try {
+    const html = new Blob([el.innerHTML], { type: 'text/html' }), txt = new Blob([el.innerText], { type: 'text/plain' });
+    await navigator.clipboard.write([new ClipboardItem({ 'text/html': html, 'text/plain': txt })]);
+    ok.textContent = '✔ Firma copiada. Ahora pégala en Outlook › Configuración › Firma.';
+  } catch (e) {
+    const r = document.createRange(); r.selectNodeContents(el);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    const hecho = document.execCommand('copy');
+    ok.textContent = hecho ? '✔ Firma copiada. Ahora pégala en Outlook › Configuración › Firma.' : 'Ya quedó seleccionada: toca Copiar en el menú del celular.';
+  }
+});
+</script>
+</body></html>
