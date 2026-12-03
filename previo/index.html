@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Correo de previo · A&amp;C</title>
+<style>
+  :root { --navy: #0c1f6e; --green: #3f8a26; --light: #6cc04a; --bg: #eef2fa; --line: #dde3f1; --ink: #101a3d; --muted: #6b7593; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+  .cab { background: var(--navy); color: #fff; padding: 14px 22px; border-bottom: 5px solid var(--light); display: flex; align-items: center; gap: 14px; }
+  .cab img { height: 42px; background: #fff; border-radius: 8px; padding: 3px 7px; }
+  .cab h1 { margin: 0; font-size: 21px; } .cab p { margin: 2px 0 0; font-size: 13px; color: #c8d3f5; }
+  main { display: grid; grid-template-columns: minmax(300px, 430px) 1fr; gap: 18px; padding: 18px 22px; max-width: 1280px; margin: 0 auto; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; padding: 14px; } }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .panel h2 { margin: 0 0 10px; font-size: 15px; color: var(--navy); }
+  label.f { display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+  label.f input, label.f textarea { font: inherit; font-size: 14.5px; color: var(--ink); font-weight: 400; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #f9fbff; }
+  label.f textarea { min-height: 58px; resize: vertical; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+  .acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  button { font: inherit; font-weight: 600; border-radius: 9px; padding: 10px 16px; cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+  button.pri { background: var(--navy); border-color: var(--navy); color: #fff; }
+  button.ver { background: var(--green); border-color: var(--green); color: #fff; }
+  .asunto { display: flex; gap: 8px; align-items: center; background: #f4f7fd; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; margin-bottom: 10px; font-size: 14px; }
+  .asunto b { color: var(--muted); font-size: 12px; } .asunto span { flex: 1; word-break: break-all; }
+  iframe { width: 100%; height: 760px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .nota { font-size: 12.5px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 11px 18px; border-radius: 10px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="cab"><img src="https://paucoxd.github.io/Reporte-Fluidmaster/logo.png" alt="A&amp;C Group"><div><h1>Correo de previo</h1><p>Llena los datos, copia y pega en Outlook</p></div></div>
+<main>
+  <section class="panel">
+    <h2>Datos del previo</h2>
+    <div class="dos">
+      <label class="f">Cliente<input id="cliente" list="clientes" placeholder="RONAHE LOGISTICS"></label>
+      <label class="f">Saludo<input id="saludo" placeholder="Hola Roberto"></label>
+    </div>
+    <div class="dos">
+      <label class="f">Guía master<input id="master" placeholder="020-12345678"></label>
+      <label class="f">Guía house<input id="house" placeholder="opcional"></label>
+    </div>
+    <div class="dos">
+      <label class="f">Paquetería / línea<input id="paq" placeholder="FEDEX, DHL, UPS…"></label>
+      <label class="f">Fecha de previo<input id="fecha" type="date"></label>
+    </div>
+    <div class="dos">
+      <label class="f">Proveedor<input id="proveedor"></label>
+      <label class="f">Factura<input id="factura"></label>
+    </div>
+    <label class="f">Pedimento<input id="pedimento" placeholder="26 52 1664 6100000"></label>
+    <label class="f">Link del previo (PDF o carpeta de fotos)<input id="url" type="url" placeholder="https://… (OneDrive › Compartir › Copiar vínculo)"></label>
+    <label class="f">Incidencias u observaciones<textarea id="obs" placeholder="opcional: diferencias, faltantes, daños…"></textarea></label>
+    <div class="acts"><button type="button" id="limpiar">Limpiar</button></div>
+    <p class="nota">El cliente y su saludo se recuerdan en esta computadora. Si el link es de OneDrive, que se pueda abrir <b>fuera de A&amp;C</b> (cualquier persona con el vínculo).</p>
+  </section>
+  <section class="panel">
+    <h2>Vista previa</h2>
+    <div class="asunto"><b>ASUNTO</b><span id="asunto"></span><button type="button" id="cAsunto">Copiar asunto</button></div>
+    <iframe id="vista" title="Vista previa del correo"></iframe>
+    <div class="acts"><button type="button" class="pri" id="cCorreo">Copiar correo</button></div>
+    <p class="nota">Pega con <b>Ctrl + V</b> en un correo nuevo, arriba de tu firma. Si aparece el cuadrito <b>(Ctrl)</b>, elige <b>Mantener formato de origen</b>.</p>
+  </section>
+</main>
+<datalist id="clientes"></datalist>
+<div class="toast" id="toast" hidden></div>
+<script>
+const IMG = 'https://paucoxd.github.io/Firmas-AYC/previo/';
+const $ = (id) => document.getElementById(id);
+const CAMPOS = ['cliente', 'saludo', 'master', 'house', 'paq', 'fecha', 'proveedor', 'factura', 'pedimento', 'url', 'obs'];
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ls = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const hoy = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const fmt = (iso) => /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4) : iso;
+function toast(m) { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (t.hidden = true), 2600); }
+function paqueteria(g) { const d = (g || '').replace(/\D/g, ''); return d.length === 12 ? 'FEDEX' : d.length === 10 ? 'DHL' : ''; }
+function v(id) { return $(id).value.trim(); }
+
+function asunto() {
+  const cli = v('cliente').toUpperCase(), g = v('house') || v('master'), p = v('paq').toUpperCase();
+  return ['PREVIO' + (cli ? ' ' + cli : ''), g, p].filter(Boolean).join(' || ');
+}
+
+function html() {
+  // fuente sin comillas: con 'Segoe UI' entre comillas Outlook borra el resto del estilo al pegar.
+  // Encabezado y botón van como imagen para que Outlook no les quite los colores.
+  const F = 'font-family:Segoe UI,Arial,Helvetica,sans-serif;', NAVY = '#0c1f6e', GREEN = '#3f8a26';
+  const d = Object.fromEntries(CAMPOS.map((k) => [k, v(k)]));
+  const guiaTxt = d.house || d.master;   // la house es la que más usan; la master va en tarjeta aparte
+  const dato = (k, val) => '<td width="50%" valign="top" style="padding:6px">' +
+    '<table width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:separate"><tr><td bgcolor="#f4f7fd" style="background:#f4f7fd;border:1px solid #e1e7f5;border-left:4px solid #6cc04a;border-radius:8px;padding:10px 14px">' +
+    '<div style="' + F + 'font-size:11px;color:#6b7593">' + k.toUpperCase() + '</div>' +
+    '<div style="' + F + 'font-size:15px;color:' + NAVY + '"><b>' + (val ? esc(val) : '—') + '</b></div></td></tr></table></td>';
+  const tarjetas = [['Cliente', d.cliente], ['Proveedor', d.proveedor], ['Factura', d.factura], ['Pedimento', d.pedimento]];
+  if (d.master && d.house) tarjetas.push(['Guía master', d.master]);
+  let filas = '';
+  for (let i = 0; i < tarjetas.length; i += 2) filas += '<tr>' + dato(...tarjetas[i]) + (tarjetas[i + 1] ? dato(...tarjetas[i + 1]) : '<td></td>') + '</tr>';
+  const fecha = fmt(d.fecha);
+  const banda = '<tr><td style="padding:16px 24px 4px"><table width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:separate"><tr>' +
+    '<td bgcolor="#eef2fa" style="background:#eef2fa;border-radius:10px;padding:12px 16px">' +
+      '<div style="' + F + 'font-size:12px;color:#6b7593">GUÍA' + (d.house && d.master ? ' HOUSE' : '') + (d.paq ? ' ' + esc(d.paq.toUpperCase()) : '') + '</div>' +
+      '<div style="' + F + 'font-size:22px;color:' + NAVY + ';letter-spacing:.5px"><b>' + (esc(guiaTxt) || '—') + '</b></div></td>' +
+    (fecha ? '<td align="right" bgcolor="#eef2fa" style="background:#eef2fa;border-radius:10px;padding:12px 16px;' + F + 'font-size:13px;color:' + GREEN + '"><b>&#10004; Previo realizado</b><br><span style="color:#1d2747">' + esc(fecha) + '</span></td>' : '') +
+    '</tr></table></td></tr>';
+  const obs = d.obs ? '<tr><td style="padding:4px 24px 6px"><table width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td bgcolor="#fff6e5" style="background:#fff6e5;border-left:4px solid #e0a020;border-radius:8px;padding:10px 14px;' + F + 'font-size:13.5px;color:#7a5200">' +
+    '<b>&#9888; Observaciones:</b> ' + esc(d.obs).replace(/\n/g, '<br>') + '</td></tr></table></td></tr>' : '';
+  const boton = /^https:\/\//i.test(d.url) ? '<tr><td align="center" style="padding:16px 24px 20px"><a href="' + esc(d.url) + '" target="_blank"><img src="' + IMG + 'boton-previo.png" width="572" alt="Ver previo · PDF y fotos" style="display:block;border:0;width:100%;max-width:572px;height:auto"></a></td></tr>' : '<tr><td style="padding:8px"></td></tr>';
+  return '<div style="' + F + 'font-size:14px;color:#1d2747;line-height:1.5">' +
+    '<p style="margin:0 0 6px">' + esc(d.saludo || 'Hola') + ',</p>' +
+    '<p style="margin:0 0 16px">Te compartimos el previo de la siguiente guía.' + (/^https:\/\//i.test(d.url) ? ' Las fotos y el PDF están en el botón verde.' : '') + '</p>' +
+    '<table width="620" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:620px;border-collapse:separate;border:1px solid #dde3f1;border-radius:14px;overflow:hidden">' +
+    '<tr><td style="padding:0"><img src="' + IMG + 'encabezado.png" width="620" alt="A&amp;C Group · Previo de mercancía" style="display:block;border:0;width:100%;max-width:620px;height:auto"></td></tr>' +
+    banda +
+    '<tr><td style="padding:6px 18px 4px"><table width="100%" cellspacing="0" cellpadding="0" border="0">' + filas + '</table></td></tr>' +
+    obs + boton +
+    '<tr><td bgcolor="' + NAVY + '" style="background:' + NAVY + ';padding:3px 0;font-size:1px;line-height:1px">&nbsp;</td></tr>' +
+    '</table>' +
+    '<p style="margin:16px 0 0">Quedamos al pendiente.</p><p style="margin:6px 0 0">Saludos.</p></div>';
+}
+
+let correo = '';
+function refrescar() {
+  correo = html();
+  $('vista').srcdoc = '<!doctype html><meta charset="utf-8"><body style="margin:14px;background:#fff">' + correo + '</body>';
+  $('asunto').textContent = asunto();
+  ls.set('previo_borrador', Object.fromEntries(CAMPOS.map((k) => [k, $(k).value])));
+}
+function clientes() {
+  const m = ls.get('previo_clientes', {});
+  $('clientes').innerHTML = Object.keys(m).sort().map((c) => '<option value="' + esc(c) + '">').join('');
+  return m;
+}
+
+CAMPOS.forEach((k) => $(k).addEventListener('input', refrescar));
+$('cliente').addEventListener('change', () => { const m = clientes(), c = v('cliente').toUpperCase(); if (m[c] && !v('saludo')) { $('saludo').value = m[c]; refrescar(); } });
+$('master').addEventListener('change', () => { if (!v('paq')) { $('paq').value = paqueteria(v('master')); refrescar(); } });
+$('limpiar').onclick = () => { ['master', 'house', 'paq', 'proveedor', 'factura', 'pedimento', 'url', 'obs'].forEach((k) => ($(k).value = '')); $('fecha').value = hoy(); refrescar(); };
+
+function recordarCliente() {
+  const c = v('cliente').toUpperCase(); if (!c) return;
+  const m = ls.get('previo_clientes', {}); m[c] = v('saludo'); ls.set('previo_clientes', m); clientes();
+}
+async function copiar(h, texto, msg) {
+  try {
+    if (h) await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([h], { type: 'text/html' }), 'text/plain': new Blob([texto], { type: 'text/plain' }) })]);
+    else await navigator.clipboard.writeText(texto);
+    toast(msg);
+  } catch {
+    const tmp = document.createElement('div');
+    tmp.style.cssText = 'position:fixed;left:-9999px;top:0;background:#fff';
+    if (h) tmp.innerHTML = h; else tmp.textContent = texto;
+    document.body.appendChild(tmp);
+    const r = document.createRange(); r.selectNodeContents(tmp); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    toast(document.execCommand('copy') ? msg : 'Selecciónalo y copia con Ctrl + C');
+    tmp.remove();
+  }
+}
+$('cAsunto').onclick = () => { recordarCliente(); copiar('', asunto(), 'Asunto copiado'); };
+$('cCorreo').onclick = () => {
+  if (!v('master') && !v('house')) { toast('Escribe la guía primero'); $('master').focus(); return; }
+  recordarCliente();
+  const t = document.createElement('div'); t.innerHTML = correo;
+  copiar(correo, t.innerText, 'Correo copiado: pégalo en Outlook con Ctrl + V');
+};
+
+// arranque: borrador guardado o vacío con la fecha de hoy
+const b = ls.get('previo_borrador', null);
+if (b) CAMPOS.forEach((k) => ($(k).value = b[k] || ''));
+if (!$('fecha').value) $('fecha').value = hoy();
+clientes();
+refrescar();
+</script>
+</body>
+</html>
