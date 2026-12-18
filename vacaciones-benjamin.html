@@ -1,0 +1,21 @@
+<!doctype html><html lang="es"><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Copiar respuesta de vacaciones</title></head>
+<body style="margin:20px;font-family:Segoe UI,Arial">
+<button id="b" style="font-size:22px;padding:14px 28px;background:#0c1f6e;color:#fff;border:0;border-radius:8px;cursor:pointer">Copiar respuesta</button>
+<span id="ok" style="font-size:18px;color:#3a8f1f;margin-left:14px"></span>
+<hr style="margin:18px 0">
+<div id="r"><p style="margin:0 0 10pt 0"><img src="https://paucoxd.github.io/Firmas-AYC/vacaciones-benjamin.png" width="560" height="150" alt="Fuera de la oficina: de vacaciones del lunes 21 de diciembre al lunes 28 de diciembre de 2026" style="width:560px;height:150px;border:0"></p>
+<p style="font-family:'Segoe UI',Arial,sans-serif;font-size:12pt;color:#0c1f6e;margin:0 0 6pt 0"><b>Gracias por su correo.</b></p>
+<p style="font-family:'Segoe UI',Arial,sans-serif;font-size:10.5pt;color:#1d2747;margin:0 0 8pt 0">Me encuentro de vacaciones del <b>lunes 21 de diciembre</b> al <b>lunes 28 de diciembre de 2026</b>, sin acceso a mi correo. Regreso a la oficina el <b>martes 29 de diciembre</b> y le dar&#233; respuesta a la brevedad.</p>
+<p style="font-family:'Segoe UI',Arial,sans-serif;font-size:10.5pt;color:#1d2747;margin:0 0 8pt 0">Para asuntos urgentes durante estos d&#237;as, por favor comun&#237;quese con:<br>
+<b><span style="color:#0c1f6e">Lic. Daniela Solano Montoya</span></b><br>
+<a href="mailto:operaciones2@ayc-group.com" style="color:#0c1f6e">operaciones2@ayc-group.com</a> &middot; (81) 1511 8637</p>
+<p style="font-family:'Segoe UI',Arial,sans-serif;font-size:9pt;color:#4a5578;margin:0 0 10pt 0">Thank you for your email. I am on vacation from Monday, December 21 to Monday, December 28, with no access to email, and will reply when I return on Tuesday, December 29. For urgent matters, please contact Lic. Daniela Solano Montoya at <a href="mailto:operaciones2@ayc-group.com" style="color:#4a5578">operaciones2@ayc-group.com</a>.</p>
+<p style="margin:0"><img src="https://paucoxd.github.io/Firmas-AYC/benjamin.gif" width="560" height="124" alt="Benjamin A. Ramirez Garcia &middot; A&amp;C Group" style="width:560px;height:124px;border:0"></p></div>
+<script>
+document.getElementById('b').onclick=function(){
+  var r=document.createRange(); r.selectNodeContents(document.getElementById('r'));
+  var s=getSelection(); s.removeAllRanges(); s.addRange(r);
+  var ok=document.execCommand('copy'); s.removeAllRanges();
+  document.getElementById('ok').textContent= ok ? 'Copiado. Ahora pegalo en Outlook.' : 'No se pudo copiar';
+};
+</script></body></html>
