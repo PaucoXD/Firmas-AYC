@@ -1,0 +1,28 @@
+<!doctype html><html lang="es"><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Copiar respuesta de vacaciones</title></head>
+<body style="margin:20px;font-family:Segoe UI,Arial">
+<button id="b" style="font-size:22px;padding:14px 28px;background:#0c1f6e;color:#fff;border:0;border-radius:8px;cursor:pointer">Copiar respuesta</button>
+<a href="https://outlook.office.com/mail/" style="font-size:20px;margin-left:20px">Abrir Outlook web</a>
+<span id="ok" style="font-size:18px;color:#3a8f1f;margin-left:14px"></span>
+<hr style="margin:18px 0">
+<div id="r"><p style="margin:0 0 12px 0"><img src="https://paucoxd.github.io/Firmas-AYC/vacaciones-stephania-860.png" width="860" height="230" alt="Fuera de la oficina: de vacaciones del jueves 24 de diciembre al domingo 3 de enero de 2027" style="width:860px;height:230px;border:0"></p>
+<div style="background:#f3f6fc;border-left:5px solid #6cc04a;padding:16px 20px;max-width:815px">
+<p style="margin:0 0 10px 0;font-family:'Segoe UI',Arial,sans-serif;font-size:13.5pt;color:#0c1f6e"><font color="#0c1f6e" size="4"><span style="color:#0c1f6e;font-size:13.5pt"><b>Gracias por su correo.</b></span></font></p>
+<p style="margin:0 0 10px 0;font-family:'Segoe UI',Arial,sans-serif;font-size:10.5pt;color:#1d2747">Me encuentro de vacaciones del <b>jueves 24 de diciembre</b> al <b>domingo 3 de enero de 2027</b>, sin acceso a mi correo. Regreso a la oficina el <b>lunes 4 de enero</b> y le dar&#233; respuesta a la brevedad.</p>
+<p style="margin:0 0 6px 0;font-family:'Segoe UI',Arial,sans-serif;font-size:10.5pt;color:#1d2747">Para asuntos urgentes durante estos d&#237;as, por favor comun&#237;quese con:</p>
+<div style="display:inline-block;background:#ffffff;border:1px solid #dde3f1;border-radius:6px;padding:8px 14px;margin:0 0 12px 0">
+<p style="margin:0;font-family:'Segoe UI',Arial,sans-serif;font-size:10.5pt;color:#0c1f6e"><font color="#0c1f6e"><span style="color:#0c1f6e"><b>Lic. Daniela Solano Montoya</b></span></font></p>
+<p style="margin:0;font-family:'Segoe UI',Arial,sans-serif;font-size:10.5pt;color:#1d2747"><a href="mailto:operaciones2@ayc-group.com" style="color:#0c1f6e;text-decoration:none">operaciones2@ayc-group.com</a> &nbsp;&middot;&nbsp; (81) 1511 8637</p>
+</div>
+<div style="border-top:1px solid #dde3f1;padding-top:10px">
+<p style="margin:0;font-family:'Segoe UI',Arial,sans-serif;font-size:9.5pt;color:#4a5578"><font color="#4a5578" size="2"><span style="color:#4a5578;font-size:9.5pt">Thank you for your email. I am on vacation from Thursday, December 24 to Sunday, January 3, with no access to email, and will reply when I return on Monday, January 4. For urgent matters, please contact Lic. Daniela Solano Montoya at <a href="mailto:operaciones2@ayc-group.com" style="color:#4a5578">operaciones2@ayc-group.com</a>.</span></font></p>
+</div>
+</div>
+<p style="margin:14px 0 0 0"><img src="https://paucoxd.github.io/Firmas-AYC/stephania.gif" width="860" height="190" alt="Lic. Stephania Javier Garc&#237;a &middot; A&amp;C Group" style="width:860px;height:190px;border:0"></p></div>
+<script>
+document.getElementById('b').onclick=function(){
+  var r=document.createRange(); r.selectNodeContents(document.getElementById('r'));
+  var s=getSelection(); s.removeAllRanges(); s.addRange(r);
+  var ok=document.execCommand('copy'); s.removeAllRanges();
+  document.getElementById('ok').textContent= ok ? 'Copiado. Ahora pegalo en Outlook.' : 'No se pudo copiar';
+};
+</script></body></html>
