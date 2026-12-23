@@ -1,10 +1,31 @@
-<!doctype html><html lang="es"><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Copiar respuesta de vacaciones</title></head>
-<body style="margin:20px;font-family:Segoe UI,Arial">
-<button id="b" style="font-size:22px;padding:14px 28px;background:#0c1f6e;color:#fff;border:0;border-radius:8px;cursor:pointer">Copiar respuesta</button>
-<a href="https://outlook.office.com/mail/" style="font-size:20px;margin-left:20px">Abrir Outlook web</a>
-<span id="ok" style="font-size:18px;color:#3a8f1f;margin-left:14px"></span>
-<hr style="margin:18px 0">
-<div id="r"><p style="margin:0 0 12px 0"><img src="https://paucoxd.github.io/Firmas-AYC/vacaciones-stephania-860.png" width="860" height="230" alt="Fuera de la oficina: de vacaciones del jueves 24 de diciembre al domingo 3 de enero de 2027" style="width:860px;height:230px;border:0"></p>
+<!doctype html><html lang="es"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Respuesta de vacaciones · Stephania</title>
+<style>
+body{margin:28px auto;max-width:860px;padding:0 20px;font-family:'Segoe UI',Arial,sans-serif;color:#1d2747}
+h1{font-size:28px;color:#0c1f6e;margin:0 0 4px}
+.sub{margin:0 0 20px;font-size:16px;color:#4a5578}
+ol.pasos{list-style:none;margin:0;padding:0;counter-reset:p}
+ol.pasos>li{box-sizing:border-box;min-height:64px;counter-increment:p;position:relative;padding:14px 0 14px 58px;border-top:1px solid #dde3f1;font-size:17px;line-height:1.5}
+ol.pasos>li:before{content:counter(p);position:absolute;left:0;top:13px;width:36px;height:36px;border-radius:50%;background:#0c1f6e;color:#fff;font-weight:700;text-align:center;line-height:36px}
+.btn{display:inline-block;font:600 18px 'Segoe UI',Arial,sans-serif;padding:11px 24px;margin-top:8px;border:2px solid #0c1f6e;border-radius:8px;cursor:pointer;text-decoration:none;background:#0c1f6e;color:#fff}
+.btn.sec{background:#fff;color:#0c1f6e}
+#ok{font-weight:600;color:#2f7d16;margin-left:12px}
+.ojo{background:#fff6e0;border-left:5px solid #ffb81c;padding:12px 18px;margin:18px 0 30px;font-size:16px;line-height:1.5}
+h2{font-size:18px;color:#0c1f6e;border-top:1px solid #dde3f1;padding-top:20px;margin:0 0 14px}
+</style></head>
+<body>
+<h1>Pon tu respuesta de vacaciones</h1>
+<p class="sub">Hazlo en tu computadora, no en el celular.</p>
+<ol class="pasos">
+<li>Copia tu respuesta con este botón.<br><button id="b" class="btn">Copiar respuesta</button><span id="ok" role="status"></span></li>
+<li>Abre Outlook web e inicia sesión con tu correo de A&amp;C.<br><a class="btn sec" href="https://outlook.office.com/mail/" target="_blank" rel="noopener">Abrir Outlook web</a></li>
+<li>Entra a <b>Configuración</b> (el engrane de arriba, o <b>Archivo → Configuración</b>), luego a <b>Cuenta → Respuestas automáticas</b>, y actívalas.</li>
+<li>Marca <b>Enviar respuestas solo durante un período de tiempo</b> y pon:<br>Inicio: <b>24 de diciembre de 2026, 12:00 a.m.</b><br>Fin: <b>4 de enero de 2027, 12:00 a.m.</b></li>
+<li>Haz clic en el cuadro de texto y pega con <b>Ctrl + V</b>. Es lo que verán tus compañeros.</li>
+<li>Activa también el envío a personas <b>fuera de la organización</b> y pega lo mismo en ese segundo cuadro. Es lo que verán los clientes.<br>Si aparece la opción de enviar solo a tus contactos, déjala sin marcar.</li>
+<li>Presiona <b>Guardar</b>.</li>
+</ol>
+<div class="ojo"><b>Después de guardar,</b> no abras las respuestas automáticas en el Outlook de escritorio para darles Aceptar: se borran las imágenes. Si el color o el tipo de letra cambian al pegar, es normal.</div>
+<h2>Así se verá tu respuesta</h2><div id="r"><p style="margin:0 0 12px 0"><img src="https://paucoxd.github.io/Firmas-AYC/vacaciones-stephania-860.png" width="860" height="230" alt="Fuera de la oficina: de vacaciones del jueves 24 de diciembre al domingo 3 de enero de 2027" style="width:860px;height:230px;border:0"></p>
 <div style="background:#f3f6fc;border-left:5px solid #6cc04a;padding:16px 20px;max-width:815px">
 <p style="margin:0 0 10px 0;font-family:'Segoe UI',Arial,sans-serif;font-size:13.5pt;color:#0c1f6e"><font color="#0c1f6e" size="4"><span style="color:#0c1f6e;font-size:13.5pt"><b>Gracias por su correo.</b></span></font></p>
 <p style="margin:0 0 10px 0;font-family:'Segoe UI',Arial,sans-serif;font-size:10.5pt;color:#1d2747">Me encuentro de vacaciones del <b>jueves 24 de diciembre</b> al <b>domingo 3 de enero de 2027</b>, sin acceso a mi correo. Regreso a la oficina el <b>lunes 4 de enero</b> y le dar&#233; respuesta a la brevedad.</p>
@@ -23,6 +44,6 @@ document.getElementById('b').onclick=function(){
   var r=document.createRange(); r.selectNodeContents(document.getElementById('r'));
   var s=getSelection(); s.removeAllRanges(); s.addRange(r);
   var ok=document.execCommand('copy'); s.removeAllRanges();
-  document.getElementById('ok').textContent= ok ? 'Copiado. Ahora pegalo en Outlook.' : 'No se pudo copiar';
+  document.getElementById('ok').textContent= ok ? 'Copiado. Sigue con el paso 2.' : 'No se pudo copiar. Intenta otra vez.';
 };
 </script></body></html>
